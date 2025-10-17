@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizMaster Pro - Interactive Learning Platform</title>
+  <meta name="description" content="Interactive quiz platform for teachers and students with timed assessments and attendance tracking">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Landing Page -->
+  <div id="landing-page" class="page active">
+    <div class="container">
+      <div class="header-section">
+        <h1 class="main-title">QuizMaster Pro</h1>
+        <p class="subtitle">Interactive Learning & Assessment Platform</p>
+      </div>
+
+      <div class="role-grid">
+        <div class="role-card" onclick="navigateTo('teacher-login')">
+          <div class="icon-wrapper gradient-teacher">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <h2>Teacher</h2>
+          <p>Create quizzes and manage attendance</p>
+          <button class="btn btn-teacher">Login as Teacher</button>
+        </div>
+
+        <div class="role-card" onclick="navigateTo('student-login')">
+          <div class="icon-wrapper gradient-student">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>
+            </svg>
+          </div>
+          <h2>Student</h2>
+          <p>Attend quizzes and track progress</p>
+          <button class="btn btn-student">Login as Student</button>
+        </div>
+      </div>
+
+      <p class="register-link">
+        New here? <a href="#" onclick="navigateTo('register'); return false;">Create an account</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- Teacher Login -->
+  <div id="teacher-login" class="page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <button class="back-btn" onclick="navigateTo('landing-page')">← Back</button>
+        
+        <div class="icon-wrapper gradient-teacher">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        
+        <h2>Teacher Login</h2>
+        <p class="card-subtitle">Access your teaching dashboard</p>
+
+        <form onsubmit="handleLogin(event, 'teacher')">
+          <input type="text" id="teacher-username" placeholder="Username" required />
+          <input type="password" id="teacher-password" placeholder="Password" required />
+          <button type="submit" class="btn btn-teacher">Login</button>
+        </form>
+
+        <p class="auth-footer">
+          Don't have an account? <a href="#" onclick="navigateTo('register'); return false;">Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Login -->
+  <div id="student-login" class="page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <button class="back-btn" onclick="navigateTo('landing-page')">← Back</button>
+        
+        <div class="icon-wrapper gradient-student">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>
+          </svg>
+        </div>
+        
+        <h2>Student Login</h2>
+        <p class="card-subtitle">Access your learning dashboard</p>
+
+        <form onsubmit="handleLogin(event, 'student')">
+          <input type="text" id="student-username" placeholder="Username" required />
+          <input type="password" id="student-password" placeholder="Password" required />
+          <button type="submit" class="btn btn-student">Login</button>
+        </form>
+
+        <p class="auth-footer">
+          Don't have an account? <a href="#" onclick="navigateTo('register'); return false;">Register</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register -->
+  <div id="register" class="page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <button class="back-btn" onclick="navigateTo('landing-page')">← Back</button>
+        
+        <h2>Create Account</h2>
+        <p class="card-subtitle">Join QuizMaster Pro today</p>
+
+        <form onsubmit="handleRegister(event)">
+          <input type="text" id="reg-username" placeholder="Username" required />
+          <input type="email" id="reg-email" placeholder="Email" required />
+          <input type="password" id="reg-password" placeholder="Password" required />
+          
+          <div class="radio-group">
+            <label class="radio-label">I am a:</label>
+            <label class="radio-option">
+              <input type="radio" name="role" value="student" checked />
+              <span>Student</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="role" value="teacher" />
+              <span>Teacher</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-gradient">Register</button>
+        </form>
+
+        <p class="auth-footer">
+          Already have an account? <a href="#" onclick="navigateTo('landing-page'); return false;">Login</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Dashboard -->
+  <div id="teacher-dashboard" class="page">
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <div>
+          <h1>Welcome, <span id="teacher-name"></span>!</h1>
+          <p>Teacher Dashboard</p>
+        </div>
+        <button class="btn btn-outline" onclick="handleLogout()">Logout</button>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card" onclick="navigateTo('teacher-profile')">
+          <div class="icon-wrapper gradient-primary">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>
+            </svg>
+          </div>
+          <h3>Profile</h3>
+          <p>View and edit your profile</p>
+        </div>
+
+        <div class="dashboard-card" onclick="navigateTo('create-quiz')">
+          <div class="icon-wrapper gradient-teacher">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>
+            </svg>
+          </div>
+          <h3>Create Quiz</h3>
+          <p>Build new quizzes for students</p>
+        </div>
+
+        <div class="dashboard-card" onclick="navigateTo('manage-quizzes')">
+          <div class="icon-wrapper gradient-accent">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <h3>Manage Quizzes</h3>
+          <p>Edit and delete quizzes</p>
+        </div>
+
+        <div class="dashboard-card" onclick="navigateTo('mark-attendance')">
+          <div class="icon-wrapper gradient-student">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"/>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </div>
+          <h3>Mark Attendance</h3>
+          <p>Track student attendance</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Dashboard -->
+  <div id="student-dashboard" class="page">
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <div>
+          <h1>Welcome, <span id="student-name"></span>!</h1>
+          <p>Student Dashboard</p>
+        </div>
+        <button class="btn btn-outline" onclick="handleLogout()">Logout</button>
+      </div>
+
+      <div class="dashboard-grid centered">
+        <div class="dashboard-card large" onclick="navigateTo('student-profile')">
+          <div class="icon-wrapper gradient-primary">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="10" r="3"/>
+              <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>
+            </svg>
+          </div>
+          <h3>Profile</h3>
+          <p>View and edit your profile</p>
+        </div>
+
+        <div class="dashboard-card large" onclick="navigateTo('quiz-list')">
+          <div class="icon-wrapper gradient-student">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </div>
+          <h3>Attend Quiz</h3>
+          <p>Take available quizzes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teacher Profile -->
+  <div id="teacher-profile" class="page">
+    <div class="profile-container">
+      <button class="back-btn" onclick="navigateTo('teacher-dashboard')">← Back to Dashboard</button>
+      
+      <div class="profile-card">
+        <div class="icon-wrapper gradient-teacher large-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>
+          </svg>
+        </div>
+        
+        <h2>Teacher Profile</h2>
+        <p class="card-subtitle">Your account information</p>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Username</label>
+            <p id="teacher-profile-username"></p>
+          </div>
+          <div class="info-item">
+            <label>Email</label>
+            <p id="teacher-profile-email"></p>
+          </div>
+          <div class="info-item">
+            <label>Role</label>
+            <p>Teacher</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Profile -->
+  <div id="student-profile" class="page">
+    <div class="profile-container">
+      <button class="back-btn" onclick="navigateTo('student-dashboard')">← Back to Dashboard</button>
+      
+      <div class="profile-card">
+        <div class="icon-wrapper gradient-student large-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="10" r="3"/>
+            <path d="M7 20.662V19a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v1.662"/>
+          </svg>
+        </div>
+        
+        <h2>Student Profile</h2>
+        <p class="card-subtitle">Your account information</p>
+
+        <div class="info-grid">
+          <div class="info-item">
+            <label>Username</label>
+            <p id="student-profile-username"></p>
+          </div>
+          <div class="info-item">
+            <label>Email</label>
+            <p id="student-profile-email"></p>
+          </div>
+          <div class="info-item">
+            <label>Role</label>
+            <p>Student</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Quiz -->
+  <div id="create-quiz" class="page">
+    <div class="quiz-container">
+      <button class="back-btn" onclick="navigateTo('teacher-dashboard')">← Back to Dashboard</button>
+      
+      <div class="quiz-card">
+        <h2>Create New Quiz</h2>
+
+        <form onsubmit="handleCreateQuiz(event)">
+          <label>Quiz Title</label>
+          <input type="text" id="quiz-title" placeholder="Enter quiz title" required />
+
+          <label>Description (optional)</label>
+          <textarea id="quiz-description" placeholder="Enter quiz description" rows="3"></textarea>
+
+          <label>Duration (minutes)</label>
+          <input type="number" id="quiz-duration" placeholder="10" min="1" value="10" required />
+
+          <div class="questions-section">
+            <div class="section-header">
+              <h3>Questions</h3>
+              <button type="button" class="btn btn-gradient btn-sm" onclick="addQuestion()">+ Add Question</button>
+            </div>
+
+            <div id="questions-container"></div>
+          </div>
+
+          <button type="submit" class="btn btn-gradient btn-lg">Save Quiz</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Manage Quizzes -->
+  <div id="manage-quizzes" class="page">
+    <div class="quiz-container">
+      <button class="back-btn" onclick="navigateTo('teacher-dashboard')">← Back to Dashboard</button>
+      
+      <h2 class="text-white text-4xl mb-8">Manage Quizzes</h2>
+      
+      <div id="manage-quizzes-grid"></div>
+    </div>
+  </div>
+
+  <!-- Mark Attendance -->
+  <div id="mark-attendance" class="page">
+    <div class="attendance-container">
+      <button class="back-btn" onclick="navigateTo('teacher-dashboard')">← Back to Dashboard</button>
+      
+      <div class="attendance-card">
+        <h2>Mark Attendance</h2>
+        <p class="card-subtitle">Date: <span id="attendance-date"></span></p>
+
+        <div id="students-list"></div>
+
+        <button class="btn btn-gradient btn-lg" onclick="saveAttendance()">Save Attendance</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz List -->
+  <div id="quiz-list" class="page">
+    <div class="quiz-list-container">
+      <button class="back-btn" onclick="navigateTo('student-dashboard')">← Back to Dashboard</button>
+      
+      <h2 class="text-white text-4xl mb-4">Available Quizzes</h2>
+      <p class="page-subtitle">Select a quiz to begin</p>
+
+      <div id="quizzes-grid"></div>
+    </div>
+  </div>
+
+  <!-- Quiz Attempt -->
+  <div id="quiz-attempt" class="page">
+    <div class="attempt-container">
+      <button class="back-btn" onclick="navigateTo('quiz-list')">← Back to Quizzes</button>
+      
+      <div class="attempt-card">
+        <div class="attempt-header">
+          <div>
+            <h2 id="attempt-title"></h2>
+            <p id="attempt-description"></p>
+          </div>
+          <div class="timer" id="timer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            <span id="time-left">10:00</span>
+          </div>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p class="progress-text" id="progress-text">0 / 0</p>
+
+        <form id="quiz-form" onsubmit="submitQuiz(event)">
+          <div id="questions-list"></div>
+          <button type="submit" class="btn btn-student btn-lg">Submit Quiz</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Result -->
+  <div id="quiz-result" class="page">
+    <div class="result-container">
+      <div class="result-card">
+        <div class="icon-wrapper gradient-student large-icon bounce">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+            <path d="M4 22h16"/>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+          </svg>
+        </div>
+
+        <h2>Quiz Complete!</h2>
+        <p class="card-subtitle">Here's how you did</p>
+
+        <div class="score-display">
+          <div class="score-big" id="score-fraction">0/0</div>
+          <div class="score-percent" id="score-percentage">0%</div>
+          <div class="score-message" id="score-message">Great job!</div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-outline" onclick="navigateTo('quiz-list')">More Quizzes</button>
+          <button class="btn btn-student" onclick="navigateTo('student-dashboard')">Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal">
+    <div class="modal-content">
+      <h3>Delete Quiz?</h3>
+      <p>Are you sure you want to delete this quiz? This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-destructive" onclick="confirmDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
